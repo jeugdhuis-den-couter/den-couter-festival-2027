@@ -1,0 +1,53 @@
+.sponsors__section__sponsor{
+  object-fit: contain;
+  background-color: white;
+  padding: 16px;
+  display: block;
+  // Scheve kaders in px: altijd kleiner dan de padding, zodat er niets van een logo wegvalt
+  clip-path: polygon(0 10px, 100% 0, calc(100% - 5px) calc(100% - 4px), 6px 100%);
+}
+
+// Afwisselend kantelen, zodat de kaders niet allemaal gelijk staan
+.sponsors__section__sponsor__link:nth-child(3n + 2) .sponsors__section__sponsor{
+  clip-path: polygon(5px 0, calc(100% - 3px) 9px, 100% 100%, 0 calc(100% - 7px));
+}
+.sponsors__section__sponsor__link:nth-child(3n) .sponsors__section__sponsor{
+  clip-path: polygon(0 4px, calc(100% - 7px) 0, 100% calc(100% - 10px), 4px 100%);
+}
+
+.sponsors__section__sponsor--size-5{
+  height: 300px;
+  width: 350px;
+}
+.sponsors__section__sponsor--size-4{
+  height: 200px;
+  width: 300px;
+}
+.sponsors__section__sponsor--size-3{
+  height: 180px;
+  width: 230px;
+}
+.sponsors__section__sponsor--size-2{
+  height: 150px;
+  width: 189px;
+}
+
+@media only screen and (max-width: 1000px){
+  .sponsors__section__sponsor{
+    padding: 30px;
+    height: 150px;
+  }
+  .sponsors__section__sponsor--size-5{
+    height: 250px;
+  }
+}
+
+@media only screen and (max-width: 750px){
+  .sponsors__section__sponsor,
+  .sponsors__section__sponsor--size-5{
+    width: 100%;
+  }
+  .sponsors__section__sponsor__link{
+    width: 100%;
+  }
+}

@@ -1,0 +1,80 @@
+@import url(../../style/variables.scss);
+
+.bm-menu{
+  background: var(--background-color);
+  padding: 2.5em 1.5em 0;
+  font-size: 1.15em;
+}
+
+.bm-burger-button{
+  position: fixed;
+  width: 36px;
+  height: 30px;
+  right: var(--header-footer-spacing);
+  margin-top: -15px;
+}
+
+.bm-burger-bars{
+  background: var(--dcf-white);
+}
+
+.bm-burger-bars-hover{
+  background: var(--dcf-white);
+}
+
+.bm-cross{
+  background: var(--dcf-white);
+  height: 37px!important;
+  width: 5px!important;
+}
+
+.bm-cross-button {
+  right: 30px!important;
+  top: 15px!important;
+  width: 36px!important;
+  height: 30px!important;
+
+  & > span{
+    top: -3px !important;
+    right: 20px !important;
+  }
+}
+
+.bm-menu-wrap{
+  position: fixed;
+  top: 0;
+  height: 100%;
+}
+
+.bm-item-list{
+  color: var(--dcf-white);
+  padding: 0.8em;
+}
+
+.bm-item{
+  display: block;
+  color: var(--dcf-white);
+  margin-bottom: 20px;
+  text-align: left;
+  text-decoration: none;
+  transition: background-color 0.2s;
+  font-weight: 700;
+
+  // Ruimte in de link zelf, zodat ook het tikvlak groot genoeg is (44px)
+  &.header__link{
+    padding: 14px 0;
+    margin-bottom: 8px;
+  }
+
+  &.header__tickets-link{
+    margin-top: 16px;
+    color: var(--dcf-white);
+    text-align: center;
+  }
+}
+
+.bm-overlay{
+  background: rgba(0, 0, 0, 0.3);
+  right: 0;
+  top: 0;
+}

@@ -1,0 +1,28 @@
+@import "../../style/variables";
+
+.info-page__content{
+  padding-right: 300px;
+  padding-left: 300px;
+  padding-bottom: 100px;
+}
+
+.info-page__paragraph{
+  margin: 10px 0;
+  line-height: 120%;
+}
+
+@media only screen and (max-width: 1200px){
+  .info-page__content{
+    padding-right: 100px;
+    padding-left: 100px;
+  }
+}
+
+@media only screen and (max-width: 750px){
+  .info-page__content{
+    row-gap: 10px;
+    padding-right: 30px;
+    padding-left: 30px;
+    padding-bottom: 30px;
+  }
+}

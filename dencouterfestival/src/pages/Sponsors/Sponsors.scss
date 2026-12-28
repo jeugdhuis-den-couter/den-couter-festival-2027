@@ -1,0 +1,48 @@
+@import "../../style/variables";
+
+.sponsor-page__content{
+  padding-left: 40px;
+  padding-bottom: 40px;
+  padding-right: 40px;
+}
+
+.sponsor-page__text{
+  font-size: 20px;
+  text-align: center;
+  line-height: 1.4;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+
+  // Elke zin op een eigen regel, zonder los woord op het einde
+  span{
+    display: block;
+    text-wrap: balance;
+  }
+}
+
+.sponsors__section__sponsors{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+
+  hr{
+    width: 100%;
+    border: 1px solid transparent;
+    margin: -10px;
+  }
+}
+
+@media only screen and (max-width: 1000px){
+  .sponsors__section__sponsors hr{
+    display: none;
+  }
+}
+
+@media only screen and (max-width: 750px){
+  .sponsors__section__sponsors{
+    width: 100%;
+  }
+}

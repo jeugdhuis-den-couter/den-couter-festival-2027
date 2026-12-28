@@ -1,0 +1,184 @@
+@import url(../../style/variables.scss);
+
+.homepage__content .header__tickets-link{
+  color: var(--background-color);
+  background-color: var(--dcf-white);
+}
+
+.homepage__content{
+  position: relative;
+  display: grid!important;
+  grid-template-rows: 1fr 1fr;
+  grid-template-columns: 100%;
+  justify-content: center;
+  align-items: center;
+}
+
+.homepage-logo-date-wrapper{
+  display: flex;
+  flex-direction: column;
+  row-gap: 30px;
+  align-items: flex-start;
+  width: 538px;
+  text-align: left;
+  padding: 28px 24px;
+  background-color: var(--dcf-2027-navy);
+  clip-path: var(--frame-panel);
+  margin-right: 200px;
+  align-self: flex-end;
+  justify-self: flex-end;
+  line-height: 1.3rem;
+}
+
+.homepage-button-wrapper{
+  display: flex;
+  column-gap: 8px;
+  flex-wrap: wrap;
+}
+
+.homepage-logo{
+  width: 500px;
+  height: auto;
+  padding: 0  0 20px 20px;
+  bottom: 0;
+  justify-self: flex-start;
+  align-self: flex-end;
+}
+
+.homepage__text{
+  font-size: 40px;
+  font-family: var(--font-regular);
+}
+
+.homepage__text--bold{
+  font-family: var(--font-title);
+  text-transform: uppercase;
+  font-size: 23px;
+  line-height: 1.1;
+  padding: 9px 14px;
+  clip-path: var(--frame-tilt-down);
+  color: var(--dcf-2027-navy);
+  background-color: var(--dcf-2027-light-blue);
+}
+
+.homepage__intro{
+  display: flex;
+  flex-direction: column;
+  row-gap: 14px;
+  font-size: 18px;
+  line-height: 1.5;
+
+  p{
+    margin: 0;
+  }
+}
+
+.homepage__text--more-info{
+  font-weight: 700;
+}
+
+.homepage__button{
+  text-decoration: none;
+  padding: 16px 14px;
+  transition: background-color .3s;
+  text-transform: uppercase;
+  font-family: var(--font-title);
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  clip-path: var(--frame-tilt-up);
+
+  
+  &:hover{
+    background: var(--dcf-white);
+    color: var(--dcf-2027-navy);
+  }
+  
+}
+
+.homepage__button--regular{
+  color: var(--dcf-2027-navy);
+  background: var(--dcf-2027-coral);
+}
+
+.homepage__button--inverted{
+  background: unset;
+  color: var(--dcf-white);
+}
+
+// Breed scherm: logo links en tekst rechts, allebei verticaal in het midden
+@media only screen and (min-width: 1001px){
+  .homepage__content{
+    grid-template-rows: 1fr;
+    grid-template-columns: minmax(0, 1fr) 538px;
+    column-gap: 40px;
+    padding-bottom: 20px;
+  }
+
+  .homepage-logo-date-wrapper{
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    margin-right: 0;
+    align-self: center;
+  }
+
+  .homepage-logo{
+    grid-column: 1;
+    grid-row: 1;
+    width: min(100%, 640px);
+    padding: 0;
+    align-self: center;
+    justify-self: center;
+  }
+}
+
+@media only screen and (max-width: 1000px){
+  .homepage-logo-date-wrapper{
+    width: 60%;
+    margin-right: 40px;
+    margin-left: 40px;
+  }
+}
+
+@media only screen and (max-width: 750px){
+  .homepage__content{
+    grid-template-rows: auto auto;
+  }
+
+  .homepage-logo{
+    width: 70%;
+    align-self: center;
+    justify-self: center;
+    padding: unset;
+    margin-bottom: 20px;
+  }
+
+  .homepage__text{
+    font-size: 20px;
+    line-height: 1.2;
+  }
+
+  .homepage-logo-date-wrapper{
+    width: calc(100% - 20px);
+    margin: 10px;
+    padding: 20px 12px;
+  }
+
+  .homepage__button{
+    font-size: 13px;
+    padding: 12px 16px;
+  }
+
+  .homepage-button-wrapper {
+    row-gap: 20px;
+    justify-content: center;
+  }
+}
+
+@media only screen and (max-width: 100px){
+  .homepage-logo-date-wrapper{
+    width: 60%;
+    margin-right: 10px;
+    margin-left: 10px;
+  }
+}

@@ -1,0 +1,42 @@
+@import url(./style/variables.scss);
+@import url(./style/reset.scss);
+
+html{
+  box-sizing: border-box;
+  background-color: var(--background-color);
+}
+
+*,
+*::after,
+*::before{
+  box-sizing: inherit;
+}
+
+body{
+  font-family: var(--font-regular);
+  color: var(--dcf-white);
+  position: relative;
+  overflow-x: hidden;
+}
+
+// Tekst van knoppen en menu: de platte letters rekken verticaal uit bij hover, het kader blijft even groot
+.stretch-text{
+  display: inline-block;
+  transition: transform .25s ease-out;
+}
+
+@media (hover: hover){
+  a:hover > .stretch-text{
+    transform: scaleY(1.4);
+  }
+}
+
+a:focus-visible > .stretch-text{
+  transform: scaleY(1.4);
+}
+
+@media (prefers-reduced-motion: reduce){
+  .stretch-text{
+    transition: none;
+  }
+}

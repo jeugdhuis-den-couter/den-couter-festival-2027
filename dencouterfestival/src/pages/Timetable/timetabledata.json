@@ -1,0 +1,206 @@
+[
+  {
+    "date": "Vrijdag 9 april",
+    "stage": "Boombox (Kouter)",
+    "artists": [
+      {
+        "name": "Sax O Magnet",
+        "color": "1",
+        "start": "22:00",
+        "end": "23:00"
+      },
+      {
+        "name": "Mansé",
+        "color": "2",
+        "start": "23:00",
+        "end": "00:00"
+      },
+      {
+        "name": "Quintin",
+        "color": "1",
+        "start": "00:00",
+        "end": "01:00"
+      },
+      {
+        "name": "Karakals",
+        "color": "2",
+        "start": "01:00",
+        "end": "02:00"
+      },
+      {
+        "name": "Pat B",
+        "color": "1",
+        "start": "02:00",
+        "end": "03:00"
+      },
+      {
+        "name": "Rob B",
+        "color": "2",
+        "start": "03:00",
+        "end": "04:00"
+      }
+    ]
+  },
+  {
+    "date": "Zaterdag 10 april",
+    "stage": "Bazaarstage (Tent)",
+    "artists": [
+      {
+        "name": "Caligari",
+        "color": "3",
+        "start": "17:30",
+        "end": "18:30"
+      },
+      {
+        "name": "Walter Ego",
+        "color": "4",
+        "start": "19:00",
+        "end": "20:00"
+      },
+      {
+        "name": "Hairbaby",
+        "color": "3",
+        "start": "20:30",
+        "end": "21:30"
+      },
+      {
+        "name": "CESAR SUN",
+        "color": "4",
+        "start": "22:00",
+        "end": "23:00"
+      },
+      {
+        "name": "YESNOMAYBE",
+        "color": "3",
+        "start": "23:30",
+        "end": "00:30"
+      },
+      {
+        "name": "LeBlanc",
+        "color": "3",
+        "start": "01:00",
+        "end": "02:00"
+      }
+    ]
+  },
+  {
+    "date": "Zaterdag 10 april",
+    "stage": "Club 26 (Jeugdhuis)",
+    "artists": [
+      {
+        "name": "Reinmans",
+        "color": "3",
+        "start": "14:00",
+        "end": "17:30"
+      },
+      {
+        "name": "Nang",
+        "color": "3",
+        "start": "17:30",
+        "end": "19:00"
+      },
+      {
+        "name": "Kenji Theys",
+        "color": "4",
+        "start": "19:30",
+        "end": "20:30"
+      },
+      {
+        "name": "MC BRUN",
+        "color": "3",
+        "start": "21:00",
+        "end": "22:00"
+      },
+      {
+        "name": "Handjob",
+        "color": "4",
+        "start": "22:00",
+        "end": "23:00"
+      },
+      {
+        "name": "TOX N ALDI",
+        "color": "3",
+        "start": "23:00",
+        "end": "00:00"
+      },
+      {
+        "name": "Cromanty Sound",
+        "color": "3",
+        "start": "00:00",
+        "end": "01:00"
+      },
+      {
+        "name": "DJ BRNT",
+        "color": "3",
+        "start": "01:00",
+        "end": "02:00"
+      },
+      {
+        "name": "POLIN",
+        "color": "4",
+        "start": "02:00",
+        "end": "03:00"
+      },
+      {
+        "name": "Discobar De Ronnies",
+        "color": "3",
+        "start": "03:00",
+        "end": "04:00"
+      }
+    ]
+  },
+  {
+    "date": "Zaterdag 10 april",
+    "stage": "Boombox (Kouter)",
+    "artists": [
+      {
+        "name": "DJ Jack Amai Mijn Klak",
+        "color": "3",
+        "start": "20:00",
+        "end": "21:00"
+      },
+      {
+        "name": "Buxus & Lowkey",
+        "color": "4",
+        "start": "21:00",
+        "end": "22:00"
+      },
+      {
+        "name": "Mellizo",
+        "color": "3",
+        "start": "22:00",
+        "end": "23:00"
+      },
+      {
+        "name": "Ruby XX",
+        "color": "4",
+        "start": "23:00",
+        "end": "00:00"
+      },
+      {
+        "name": "Medaase",
+        "color": "3",
+        "start": "00:00",
+        "end": "01:00"
+      },
+      {
+        "name": "Meaghan",
+        "color": "4",
+        "start": "01:00",
+        "end": "02:00"
+      },
+      {
+        "name": "Nina Black",
+        "color": "3",
+        "start": "02:00",
+        "end": "03:00"
+      },
+      {
+        "name": "Dizzy Dropz",
+        "color": "4",
+        "start": "03:00",
+        "end": "04:00"
+      }
+    ]
+  }
+]

@@ -1,0 +1,149 @@
+@import url(../../style/variables.scss);
+
+.header{
+  font-family: var(--font-title);
+  background: var(--background-color);
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 0 var(--header-footer-spacing) 0 0;
+  width: 100%;
+  height: var(--header-height);
+  position: fixed;
+  z-index: 3;
+}
+
+.header__home-link{
+  background-color: var(--dcf-2027-coral);
+  clip-path: polygon(0 0, 100% 0, 95% 100%, 0 93%);
+  position: absolute;
+  top: 0;
+  transition: background-color .3s;
+
+  &:hover{
+    background-color: var(--dcf-2027-light-blue);
+  }
+}
+
+.header__links{
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: center;
+  margin-left: auto;
+
+  &--desktop{
+    display: block;
+  }
+}
+
+.header__home-link-logo{
+  display: block;
+  box-sizing: content-box;
+  width: auto;
+  height: 66px;
+  padding: 12px 28px 16px 20px;
+}
+
+.header__link{
+  color: var(--dcf-white);
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 700;
+  margin-right: var(--header-footer-spacing);
+  transition: color .3s;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  &:hover{
+    color: var(--dcf-2027-light-blue);
+  }
+
+  &:last-of-type{
+    margin-right: 0;
+  }
+}
+
+.header__tickets-link{
+  font-family: var(--font-title);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--dcf-2027-navy);
+  background-color: var(--dcf-2027-coral);
+  padding: 11px 18px;
+  clip-path: var(--frame-tilt-down);
+  transition: background-color 0.3s ease;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  &:hover{
+    background-color: var(--dcf-2027-light-blue);
+  }
+}
+
+// Smallere laptops: compacter menu, anders schuift het onder de logotegel
+@media only screen and (max-width: 1250px){
+  .header__link{
+    font-size: 12px;
+    margin-right: 24px;
+  }
+}
+
+@media only screen and (max-width: 1000px){
+
+  .header{
+    padding: 0 var(--header-footer-spacing);
+  }
+
+  .header__home-link{
+    background-color: unset;
+    position: inherit;
+    top: unset;
+    clip-path: none;
+
+    &:hover{
+      background: unset;
+    }
+  }
+
+  .header__home-link-logo{
+    padding: 4px 0;
+    height: 40px
+  }
+
+  .header__link{
+    font-size: 11px;
+    margin-right: 14px;
+  }
+
+  .header__tickets-link{
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+
+}
+
+@media only screen and (max-width: 750px){
+  .header{
+    justify-content: space-between;
+  }
+
+  .header__link{
+    font-size: 16px;
+  }
+
+  .header__tickets-link{
+    font-size: 16px;
+    padding: 11px 18px;
+  }
+
+  .header__links{
+    margin-left: unset;
+
+    &--desktop{
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,46 @@
+@import "../../style/variables";
+@import "./line-up-variables";
+
+
+.line-up-page__content{
+
+}
+
+.line-up__cards-group{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0 20px;
+  gap: $line-up-card-gap;
+  padding: 20px 0;
+}
+
+@media only screen and (max-width: 400px){
+  .line-up__cards-group{
+    margin: 0 10px;
+    gap: 10px;
+  }
+}
+
+.line-up__section:not(:last-of-type){
+  margin-bottom: 30px;
+}
+
+.line-up__button{
+  text-decoration: none;
+  color: var(--dcf-2027-navy);
+  background: var(--dcf-2027-coral);
+  padding: 12px 22px;
+  clip-path: var(--frame-tilt-down);
+  transition: background-color .3s;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  font-family: var(--font-title);
+  letter-spacing: 0.5px;
+
+  &:hover{
+    background: var(--dcf-2027-light-blue);
+  }
+}

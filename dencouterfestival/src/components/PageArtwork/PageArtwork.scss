@@ -1,0 +1,180 @@
+@import "../../style/variables";
+
+// Het patroon van de poster van 2027, nagetekend op een vlak van 2088 x 1114.
+// --u is één eenheid van die tekening, geschaald zodat het patroon het scherm altijd vult.
+.page__artwork{
+  --u: calc(max(100vw, 187.44vh) / 2088);
+  --slowdown: 1; // hoger is trager
+  --speed: 0; // 0 is rustig, 1 is volle snelheid: PageArtwork.js past dit aan en de gekleurde strepen worden tot 28% dunner
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background-color: var(--dcf-2027-navy);
+  z-index: -1;
+  pointer-events: none;
+
+  // Donkere laag zodat tekst op de pagina's leesbaar blijft
+  &::after{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(11, 28, 79, 0.8);
+  }
+
+  &--vivid::after{
+    display: none;
+  }
+
+  // Even breed als het artiestenpaneel, met het kruispunt van de vlakken in beeld
+  &--panel{
+    --u: calc(max(500px, 187.44vh) / 2088);
+    left: auto;
+    width: min(500px, 100vw);
+    // Rustiger achter de tekst: de koraalrode strepen worden hier lichtblauw
+    --dcf-2027-coral: var(--dcf-2027-light-blue);
+    --slowdown: 1.5;
+
+    &::after{
+      background: rgba(11, 28, 79, 0.88);
+    }
+
+    .page__artwork-pattern{
+      left: calc(50% - 454 * var(--u));
+      transform: translateY(-50%);
+    }
+  }
+}
+
+.page__artwork-pattern{
+  position: absolute;
+  width: calc(2088 * var(--u));
+  height: calc(1114 * var(--u));
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.page__artwork-area{
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+// Extra beweging naar links of rechts, stilstaand tot PageArtwork.js ze op gang trekt.
+// Hou --rush-duration op minstens 0.4s: sneller flitsen de strepen vaker dan 3 keer per seconde,
+// en dat is een risico voor mensen met lichtgevoelige epilepsie.
+.page__artwork-rush{
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  animation: stripesMove var(--rush-duration) linear infinite paused;
+}
+
+// De strepen schuiven precies één herhaling (--period) op en keren dan terug
+.page__artwork-stripes{
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: calc(-2 * var(--period));
+  will-change: transform;
+  animation: stripesMove 10s ease-in-out infinite alternate;
+}
+
+@keyframes stripesMove{
+  from{
+    transform: translateX(0);
+  }
+  to{
+    transform: translateX(var(--period));
+  }
+}
+
+.page__artwork-area--top{
+  --period: calc(120.4 * var(--u));
+  --rush-duration: 0.4s;
+  clip-path: polygon(0.0% 0.0%, 92.77% 0.0%, 21.74% 55.12%, 0.0% 14.54%);
+
+  .page__artwork-stripes{
+    background: repeating-linear-gradient(90deg,
+      var(--dcf-2027-coral) calc(0 * var(--u)) calc((9 - 8.5 * var(--speed)) * var(--u)),
+      var(--dcf-2027-navy) calc((9 - 8.5 * var(--speed)) * var(--u)) calc((69 + 8.5 * var(--speed)) * var(--u)),
+      var(--dcf-2027-coral) calc((69 + 8.5 * var(--speed)) * var(--u)) calc(120.4 * var(--u)));
+    animation-duration: calc(7s * var(--slowdown));
+    animation-direction: alternate;
+  }
+}
+
+.page__artwork-area--left{
+  --period: calc(157 * var(--u));
+  --rush-duration: 0.45s;
+  clip-path: polygon(0.0% 14.54%, 21.74% 55.12%, 0.0% 71.99%);
+
+  .page__artwork-stripes{
+    background: repeating-linear-gradient(90deg,
+      var(--dcf-2027-light-blue) calc(0 * var(--u)) calc((102.5 - 21.5 * var(--speed)) * var(--u)),
+      var(--dcf-2027-navy) calc((102.5 - 21.5 * var(--speed)) * var(--u)) calc((105.5 + 21.5 * var(--speed)) * var(--u)),
+      var(--dcf-2027-light-blue) calc((105.5 + 21.5 * var(--speed)) * var(--u)) calc(157 * var(--u)));
+    animation-duration: calc(10s * var(--slowdown));
+    animation-direction: alternate-reverse;
+  }
+}
+
+.page__artwork-area--bottom{
+  --period: calc(222.5 * var(--u));
+  --rush-duration: 0.6s;
+  clip-path: polygon(0.0% 71.99%, 21.74% 55.12%, 45.74% 100.0%, 0.0% 100.0%);
+
+  .page__artwork-stripes{
+    background: repeating-linear-gradient(90deg,
+      var(--dcf-2027-navy) calc(0 * var(--u)) calc((129.5 + 0.4 * var(--speed)) * var(--u)),
+      var(--dcf-2027-light-blue) calc((129.5 + 0.4 * var(--speed)) * var(--u)) calc((132.5 - 0.4 * var(--speed)) * var(--u)),
+      var(--dcf-2027-navy) calc((132.5 - 0.4 * var(--speed)) * var(--u)) calc(222.5 * var(--u)));
+    animation-duration: calc(12s * var(--slowdown));
+    animation-direction: alternate;
+  }
+}
+
+.page__artwork-area--center{
+  --period: calc(529 * var(--u));
+  --rush-duration: 1s;
+  clip-path: polygon(92.77% 0.0%, 100.0% 0.0%, 100.0% 78.37%, 88.6% 100.0%, 45.74% 100.0%, 21.74% 55.12%);
+
+  .page__artwork-stripes{
+    background: repeating-linear-gradient(90deg,
+      var(--dcf-2027-coral) calc(0 * var(--u)) calc((120 - 37 * var(--speed)) * var(--u)),
+      var(--dcf-2027-navy) calc((120 - 37 * var(--speed)) * var(--u)) calc((384 + 37 * var(--speed)) * var(--u)),
+      var(--dcf-2027-coral) calc((384 + 37 * var(--speed)) * var(--u)) calc(529 * var(--u)));
+    animation-duration: calc(16s * var(--slowdown));
+    animation-direction: alternate-reverse;
+  }
+}
+
+.page__artwork-area--corner{
+  --period: calc(240.4 * var(--u));
+  --rush-duration: 0.6s;
+  clip-path: polygon(100.0% 78.37%, 100.0% 100.0%, 88.6% 100.0%);
+
+  .page__artwork-stripes{
+    background: repeating-linear-gradient(45deg,
+      var(--dcf-2027-coral) calc(0 * var(--u)) calc((85 - 24 * var(--speed)) * var(--u)),
+      var(--dcf-2027-navy) calc((85 - 24 * var(--speed)) * var(--u)) calc(170 * var(--u)));
+    animation-duration: calc(10s * var(--slowdown));
+    animation-direction: alternate;
+  }
+}
+
+// Op staande schermen het kruispunt van de vlakken in beeld brengen
+@media (max-aspect-ratio: 1/1){
+  .page__artwork-pattern{
+    left: calc(50vw - 454 * var(--u));
+    transform: translateY(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .page__artwork-rush,
+  .page__artwork-stripes{
+    animation: none;
+  }
+}
